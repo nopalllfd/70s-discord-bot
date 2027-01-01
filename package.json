@@ -1,0 +1,31 @@
+{
+  "name": "70s-discord-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "deploy:commands": "tsx src/deploy-commands.ts",
+    "setup:server": "tsx src/setup.ts",
+    "publish:panels": "tsx src/publish.ts",
+    "format:panels": "tsx src/format-existing.ts",
+    "setup:community": "tsx src/add-community.ts",
+    "setup:finance": "tsx src/setup-finance.ts"
+  },
+  "dependencies": {
+    "discord.js": "^14.29.0",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}

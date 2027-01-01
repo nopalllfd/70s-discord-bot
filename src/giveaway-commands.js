@@ -1,0 +1,17 @@
+import { SlashCommandBuilder } from 'discord.js';
+export const giveawayCommand=new SlashCommandBuilder().setName('giveaway').setDescription('Kelola giveaway.')
+  .addSubcommand(s=>s.setName('create').setDescription('Buat giveaway.')
+    .addStringOption(o=>o.setName('name').setDescription('Nama hadiah').setRequired(true).setMaxLength(90))
+    .addStringOption(o=>o.setName('description').setDescription('Deskripsi hadiah').setRequired(true).setMaxLength(1500))
+    .addIntegerOption(o=>o.setName('winners').setDescription('Jumlah pemenang').setRequired(true).setMinValue(1).setMaxValue(20))
+    .addStringOption(o=>o.setName('duration').setDescription('Durasi, contoh 30m, 2h, 3d').setRequired(true)))
+  .addSubcommand(s=>s.setName('list').setDescription('Daftar giveaway.'))
+  .addSubcommand(s=>s.setName('info').setDescription('Pilih detail giveaway.'))
+  .addSubcommand(s=>s.setName('edit').setDescription('Pilih dan edit giveaway aktif.'))
+  .addSubcommand(s=>s.setName('end').setDescription('Pilih giveaway untuk diakhiri.'))
+  .addSubcommand(s=>s.setName('cancel').setDescription('Pilih giveaway untuk dibatalkan.'))
+  .addSubcommand(s=>s.setName('reroll').setDescription('Pilih giveaway untuk diundi ulang.'))
+  .addSubcommand(s=>s.setName('participants').setDescription('Pilih giveaway untuk melihat peserta.'))
+  .addSubcommand(s=>s.setName('config').setDescription('Konfigurasi giveaway server.')
+    .addChannelOption(o=>o.setName('channel').setDescription('Channel giveaway'))
+    .addRoleOption(o=>o.setName('role').setDescription('Role pemenang')));

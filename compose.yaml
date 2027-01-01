@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: discord_bot
+      POSTGRES_USER: discord_bot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - giveaway_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U discord_bot -d discord_bot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  bot:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://discord_bot:${POSTGRES_PASSWORD}@postgres:5432/discord_bot
+      GIVEAWAY_CHANNEL_ID: ${GIVEAWAY_CHANNEL_ID:-1587433348282978445}
+      GIVEAWAY_ROLE_ID: ${GIVEAWAY_ROLE_ID:-1587745511769907234}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - bot_data:/app/data
+    restart: unless-stopped
+volumes:
+  giveaway_db:
+  bot_data:
