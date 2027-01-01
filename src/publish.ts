@@ -21,7 +21,7 @@ try {
     const c=await guild.channels.fetch(state.channels[key]!);
     if(c?.type===ChannelType.GuildCategory) {
       await c.permissionOverwrites.delete(state.roles.Civil!);
-      const memberRoles=['President','Vice President','Sergeant at Arms','Secretary','Treasurer','Road Captain','Full Patch Member','Prospect'];
+      const memberRoles=['President','Vice President','Sergeant at Arms','Secretary','Treasurer','Road Captain','Full Patch Member'];
       for(const n of memberRoles) await c.permissionOverwrites.edit(state.roles[n]!,{ViewChannel:true});
       for(const child of c.children.cache.values()) if('lockPermissions' in child) await child.lockPermissions();
     }
@@ -43,3 +43,4 @@ try {
       .map(n=>`<@&${state.roles[n]}>`).join('\n'),allowedMentions:{parse:[]}});
   console.log('Panel, GIF, dan struktur diterbitkan.');
 } finally {client.destroy();}
+
